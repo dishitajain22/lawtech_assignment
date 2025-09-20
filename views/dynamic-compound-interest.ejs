@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title><%= title %></title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: Calibri, sans-serif;
+        font-size: 27px;
+        font-weight: bold;
+        background: #f6f8fb;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: auto;
+        display: flex;
+        gap: 0px;
+        box-shadow: 0 4px 8px rgba(-10, 0, 0, 4);
+        border-radius: 12px;
+        padding: 50px 86px;
+        position: relative;
+        background: #fff;
+      }
+
+      .arrow-col {
+        width: 40px;
+        position: relative;
+        margin-right: 10px;
+      }
+
+      .arrow {
+        position: absolute;
+        left: 0;
+        font-size: 30px;
+        color: #888;
+      }
+
+      .arrow1 {
+        top: 50px;
+      }
+      .arrow2 {
+        top: 216px;
+      }
+      .arrow3 {
+        top: 369px;
+      }
+      .arrow4 {
+        top: 525px;
+      }
+      .arrow5 {
+        top: 647px;
+      }
+
+      .left-col {
+        flex: 1.2;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .right-col {
+        flex: 1.2;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding-left: 54px;
+      }
+
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .bracket {
+        background: #ffeaea;
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .fraction {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin: 0 5px;
+      }
+
+      .fraction .top {
+        padding: 3px 17px;
+      }
+
+      .fraction .bottom {
+        border-top: 2px solid #000;
+        padding: 0 6px;
+      }
+
+      .varbox {
+        padding: 3px 17px;
+        border-radius: 6px;
+        display: inline-block;
+        margin: 0 4px;
+        box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+      }
+
+      .numbox {
+        background: #ffffff;
+        padding: 2px 12px;
+        border-radius: 6px;
+        display: inline-block;
+        margin: 0 4px;
+        box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+        z-index: 2;
+      }
+
+      .highlight {
+        background: #1bad83;
+        color: white;
+        padding: 2px 12px;
+        border-radius: 6px;
+        box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.15);
+        font-size: 30px;
+      }
+
+      .dashed-container {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        position: relative;
+        align-items: center;
+      }
+
+      .dashed-line {
+        width: 0;
+        border-left: 3px dashed #000;
+        height: 70px;
+        position: relative;
+        top: 5px;
+      }
+
+      .blackbox-inline {
+        background: #222;
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 27px;
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+        gap: 10px;
+      }
+
+      .blackbox {
+        background: #222;
+        color: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+        text-align: center;
+        display: flex;
+        gap: 31px;
+      }
+
+      .blackbox-container {
+        position: relative;
+      }
+
+      .long-arrow {
+        position: absolute;
+        top: -12px;
+        left: 177px;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 94px;
+        background: white;
+        z-index: 1;
+        rotate: 270deg;
+      }
+
+      .long-arrow::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-top: 12px solid white;
+      }
+
+      .right-top-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        border: 3px dashed #6d6d6d;
+        padding: 10px;
+        border-radius: 12px;
+      }
+
+      .vertical-content {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .calc-line {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .thirdBracket {
+        font-size: 100px;
+        font-weight: 100;
+      }
+
+      .home-link {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: #1bad83;
+        color: white;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 16px;
+      }
+
+      .breadcrumb {
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+
+      .breadcrumb a {
+        color: #1bad83;
+        text-decoration: none;
+      }
+
+      .breadcrumb span {
+        color: #666;
+        margin: 0 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="/" class="home-link">← Back to Home</a>
+
+    <div class="breadcrumb">
+      <% breadcrumbs.forEach((crumb, index) => { %> <% if (index > 0) {
+      %><span>/</span><% } %> <% if (crumb.active) { %>
+      <span><%= crumb.label %></span>
+      <% } else { %>
+      <a href="<%= crumb.url %>"><%= crumb.label %></a>
+      <% } %> <% }); %>
+    </div>
+
+    <div class="container">
+      <!-- Arrow Column -->
+      <div class="arrow-col">
+        <% templateData.steps.forEach((step, index) => { %>
+        <div class="arrow arrow<%= index + 1 %>">➜</div>
+        <% }); %>
+      </div>
+
+      <!-- Left Column -->
+      <div class="left-col">
+        <% if (templateData.problemType === 'findRate') { %>
+        <!-- Find Rate Problem -->
+        <div class="step">
+          <span class="numbox"><%= templateData.given.principal %></span>
+          <span>=</span>
+          <div class="bracket">
+            <span class="thirdBracket">[</span> 1 +
+            <span class="fraction">
+              <span class="top varbox R">r</span>
+              <span class="bottom">100</span>
+            </span>
+            <span class="thirdBracket">]</span>
+            <sup><%= templateData.given.time %></sup>
+          </div>
+          <span>=</span>
+          <span class="numbox"><%= templateData.given.amount %></span>
+        </div>
+
+        <div
+          style="
+            position: relative;
+            left: 130px;
+            display: flex;
+            flex-direction: column;
+            row-gap: 10px;
+          "
+        >
+          <% templateData.steps.slice(0, 2).forEach(step => { %>
+          <div class="step">
+            <div class="bracket">
+              <span class="thirdBracket">[</span> 1 +
+              <span class="fraction">
+                <span class="top varbox R">r</span>
+                <span class="bottom">100</span>
+              </span>
+              <span class="thirdBracket">]</span
+              ><sup><%= templateData.given.time %></sup>
+            </div>
+            <span>=</span>
+            <span class="fraction">
+              <span class="top"
+                ><%= step.equation.includes('/') ? step.equation.split('/')[0] :
+                templateData.breakdown.numerator %></span
+              >
+              <span class="bottom"
+                ><%= step.equation.includes('/') ? step.equation.split('/')[1] :
+                templateData.breakdown.denominator %></span
+              >
+            </span>
+          </div>
+          <% }); %>
+
+          <div class="dashed-container">
+            <div class="bracket">
+              <span class="thirdBracket">[</span> 1 +
+              <span class="fraction">
+                <span class="top varbox R">r</span>
+                <span class="bottom">100</span>
+              </span>
+              <span class="thirdBracket">]</span>
+            </div>
+            <span>=</span>
+            <span class="fraction">
+              <span class="top"
+                ><span
+                  class="numbox"
+                  style="<%= templateData.steps[1].colorClass %>"
+                  ><%= templateData.breakdown.squares.num %></span
+                ></span
+              >
+              <span class="bottom"
+                ><span
+                  class="numbox"
+                  style="<%= templateData.steps[1].colorClass %>"
+                  ><%= templateData.breakdown.squares.den %></span
+                ></span
+              >
+            </span>
+            <div class="dashed-line"></div>
+            <div class="step">
+              <span class="blackbox-inline"
+                ><%= templateData.breakdown.squares.num %>² = <%=
+                templateData.breakdown.numerator %><br /><%=
+                templateData.breakdown.squares.den %>² = <%=
+                templateData.breakdown.denominator %></span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="varbox R">r</span>
+          <span>=</span>
+          <span class="fraction">
+            <span class="top"><span class="numbox">1</span></span>
+            <span class="bottom"
+              ><span class="numbox"
+                ><%= templateData.breakdown.squares.den %></span
+              ></span
+            >
+          </span>
+          <span>× 100</span>
+          <span class="varbox R" style="margin-left: 80px">r</span>
+          <span>=</span>
+          <span class="numbox"><%= templateData.finalAnswer.value %></span>
+        </div>
+
+        <% } else { %>
+        <!-- Find Amount Problem -->
+        <div class="step">
+          <span class="varbox">A</span>
+          <span>=</span>
+          <span class="numbox"><%= templateData.given.principal %></span>
+          <div class="bracket">
+            <span class="thirdBracket">[</span> 1 +
+            <span class="fraction">
+              <span class="top"><%= templateData.given.rate %></span>
+              <span class="bottom">100</span>
+            </span>
+            <span class="thirdBracket">]</span>
+            <sup><%= templateData.given.time %></sup>
+          </div>
+        </div>
+
+        <div
+          style="
+            position: relative;
+            left: 50px;
+            display: flex;
+            flex-direction: column;
+            row-gap: 10px;
+          "
+        >
+          <% templateData.steps.slice(0, 2).forEach(step => { %>
+          <div class="step">
+            <span class="varbox">A</span>
+            <span>=</span>
+            <span class="numbox"><%= templateData.given.principal %></span>
+            <div class="bracket">
+              <span class="thirdBracket">[</span>
+              <span class="fraction">
+                <span class="top"
+                  ><%= step.values.includes('/') ? step.values.split('/')[0] :
+                  '115' %></span
+                >
+                <span class="bottom"
+                  ><%= step.values.includes('/') ? step.values.split('/')[1] :
+                  '100' %></span
+                >
+              </span>
+              <span class="thirdBracket">]</span
+              ><sup><%= templateData.given.time %></sup>
+            </div>
+          </div>
+          <% }); %>
+
+          <div class="dashed-container">
+            <span class="varbox">A</span>
+            <span>=</span>
+            <span class="numbox"><%= templateData.given.principal %></span>
+            <span>×</span>
+            <% for(let i = 0; i < templateData.given.time; i++) { %>
+            <span class="fraction">
+              <span class="top"
+                ><span
+                  class="numbox"
+                  style="<%= templateData.steps[1].colorClass %>"
+                  ><%= templateData.breakdown.fraction.num %></span
+                ></span
+              >
+              <span class="bottom"
+                ><span
+                  class="numbox"
+                  style="<%= templateData.steps[1].colorClass %>"
+                  ><%= templateData.breakdown.fraction.den %></span
+                ></span
+              >
+            </span>
+            <% if(i < templateData.given.time - 1) { %><span>×</span><% } %> <%
+            } %>
+            <div class="dashed-line"></div>
+            <div class="step">
+              <span class="blackbox-inline"
+                >115/100 = <%= templateData.breakdown.fraction.num %>/<%=
+                templateData.breakdown.fraction.den %></span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="varbox">A</span>
+          <span>=</span>
+          <span class="numbox"><%= templateData.given.principal %></span>
+          <span>×</span>
+          <span class="fraction">
+            <span class="top"><%= templateData.breakdown.cube.num %></span>
+            <span class="bottom"><%= templateData.breakdown.cube.den %></span>
+          </span>
+          <span>=</span>
+          <span class="highlight"><%= templateData.finalAnswer.value %></span>
+        </div>
+        <% } %>
+      </div>
+
+      <!-- Right Column -->
+      <div class="right-col">
+        <div class="right-top-box">
+          <div
+            style="
+              width: 90px;
+              height: 121px;
+              background: linear-gradient(135deg, #1dd1a1 0%, #10ac84 100%);
+              border-radius: 10px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+              font-size: 20px;
+            "
+          >
+            <%= templateData.problemType === 'findRate' ? '💰' : '📈' %>
+          </div>
+          <div class="vertical-content">
+            <span>Interest Compounded Annually</span>
+            <div class="blackbox-container">
+              <div class="long-arrow"></div>
+              <div class="blackbox" style="color: #000">
+                <span class="numbox"><%= templateData.given.principal %></span>
+                <span
+                  class="numbox"
+                  style="<%= templateData.steps[0].colorClass %>"
+                  ><%= templateData.given.time %></span
+                >
+                <span class="numbox"
+                  ><%= templateData.problemType === 'findRate' ?
+                  templateData.given.amount : templateData.given.rate + '%'
+                  %></span
+                >
+              </div>
+            </div>
+            <span style="text-align: center">years</span>
+          </div>
+        </div>
+
+        <div class="blackbox" style="padding-left: 35px">
+          <%= templateData.problemType === 'findRate' ? `Find the compound
+          interest rate when ₹${templateData.given.principal} becomes
+          ₹${templateData.given.amount} in ${templateData.given.time} years` :
+          `Find the amount when ₹${templateData.given.principal} is invested for
+          ${templateData.given.time} years at ${templateData.given.rate}%
+          compound interest` %>
+        </div>
+
+        <div
+          style="
+            position: relative;
+            left: 126px;
+            display: flex;
+            flex-direction: column;
+            row-gap: 20px;
+          "
+        >
+          <div class="calc-line">
+            <span
+              ><%= templateData.problemType === 'findRate' ? 'Given:' : 'Given:'
+              %></span
+            >
+            <span
+              >P = ₹<%= templateData.given.principal %>, <%=
+              templateData.problemType === 'findRate' ? `A =
+              ₹${templateData.given.amount}, n = ${templateData.given.time}` :
+              `r = ${templateData.given.rate}%, n = ${templateData.given.time}`
+              %></span
+            >
+          </div>
+
+          <div class="calc-line">
+            <span>Formula:</span>
+            <span class="numbox"><%= templateData.mainFormula %></span>
+          </div>
+
+          <div class="calc-line">
+            <span
+              ><%= templateData.problemType === 'findRate' ? 'Rate' : 'Amount'
+              %> =</span
+            >
+            <span class="highlight"><%= templateData.finalAnswer.value %></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      style="
+        margin-top: 30px;
+        padding: 20px;
+        background: #f0f8ff;
+        border-radius: 10px;
+      "
+    >
+      <h3>Formula Breakdown:</h3>
+      <p><strong>Main Formula:</strong> <%= formula.main %></p>
+      <% formula.components.forEach(component => { %>
+      <p>
+        <strong><%= component.name %>:</strong> <%= component.formula %> - <%=
+        component.explanation %>
+      </p>
+      <% }); %>
+    </div>
+  </body>
+</html>

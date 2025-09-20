@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - Mathematical Templates</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: #f5f7fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #27ae60; margin-top: 30px; }
+        h3 { color: #e74c3c; }
+        .endpoint {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        .method {
+            background: #27ae60;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .url {
+            font-family: 'Courier New', monospace;
+            background: #34495e;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+        pre {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .response {
+            background: #d5f4e6;
+            padding: 10px;
+            border-radius: 6px;
+            margin: 10px 0;
+        }
+        .home-link {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        .feature-list {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="home-link">← Back to Problems</a>
+        
+        <h1>🚀 Dynamic Mathematical Templates API</h1>
+        
+        <div class="feature-list">
+            <h3>✨ Key Features</h3>
+            <ul>
+                <li><strong>Dynamic Problem Generation</strong> - Problems generated from API data with formulas</li>
+                <li><strong>Template-Driven Rendering</strong> - Automatic template selection based on problem type</li>
+                <li><strong>Formula Parsing</strong> - Mathematical expressions parsed and rendered dynamically</li>
+                <li><strong>Step-by-Step Solutions</strong> - Automated calculation breakdowns</li>
+                <li><strong>RESTful API</strong> - Clean JSON endpoints for problem data</li>
+            </ul>
+        </div>
+
+        <h2>📊 Available Endpoints</h2>
+
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url">/api/problems</span>
+            <p><strong>Description:</strong> Get all available mathematical problems</p>
+            <div class="response">
+                <strong>Response Example:</strong>
+                <pre>{
+  "success": true,
+  "data": [
+    {
+      "id": "trig1",
+      "title": "Pythagorean Triplet Problem 1",
+      "type": "trigonometry",
+      "template": 1,
+      "formula": {
+        "main": "Sec C + Cot A",
+        "components": [...]
+      }
+    }
+  ],
+  "count": 4
+}</pre>
+            </div>
+        </div>
+
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url">/api/problems/:type</span>
+            <p><strong>Description:</strong> Get problems by type (trigonometry or compound-interest)</p>
+            <p><strong>Parameters:</strong> type = "trigonometry" | "compound-interest"</p>
+        </div>
+
+        <div class="endpoint">
+            <span class="method">GET</span>
+            <span class="url">/api/problem/:id</span>
+            <p><strong>Description:</strong> Get detailed problem data with calculations</p>
+            <p><strong>Parameters:</strong> id = "trig1" | "trig2" | "interest1" | "interest2"</p>
+            <div class="response">
+                <strong>Response includes:</strong>
+                <ul>
+                    <li>Complete formula breakdown</li>
+                    <li>Step-by-step calculations</li>
+                    <li>Template rendering data</li>
+                    <li>Problem-specific parameters</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>🎯 Problem Types & Templates</h2>
+
+        <h3>Template 1: Trigonometry Problems</h3>
+        <ul>
+            <li><strong>Format:</strong> Pythagorean triplet calculations</li>
+            <li><strong>Formula:</strong> Sec C + Cot A</li>
+            <li><strong>Features:</strong> Triangle visualization, step-by-step verification</li>
+            <li><strong>Data Structure:</strong> Triangle sides, points, calculations array</li>
+        </ul>
+
+        <h3>Template 2: Compound Interest Problems</h3>
+        <ul>
+            <li><strong>Format:</strong> Compound interest calculations with powers</li>
+            <li><strong>Formula:</strong> A = P(1 + r/100)^n</li>
+            <li><strong>Features:</strong> Find rate or amount, fraction simplification</li>
+            <li><strong>Data Structure:</strong> Principal, rate, time, calculation steps</li>
+        </ul>
+
+        <h2>🔧 Usage Examples</h2>
+
+        <div class="endpoint">
+            <h3>Fetch All Problems</h3>
+            <pre>fetch('/api/problems')
+  .then(response => response.json())
+  .then(data => console.log(data.data));</pre>
+        </div>
+
+        <div class="endpoint">
+            <h3>Get Problem Details</h3>
+            <pre>fetch('/api/problem/trig1')
+  .then(response => response.json())
+  .then(problem => {
+    console.log('Formula:', problem.data.formula.main);
+    console.log('Steps:', problem.data.calculatedSteps);
+  });</pre>
+        </div>
+
+        <h2>🏗️ Architecture</h2>
+        <ul>
+            <li><strong>Data Layer:</strong> problems-api.js - Mock API with structured problem data</li>
+            <li><strong>Service Layer:</strong> template-renderer.js - Dynamic template processing</li>
+            <li><strong>View Layer:</strong> EJS templates that adapt to problem data</li>
+            <li><strong>Server:</strong> Express.js with both API and web routes</li>
+        </ul>
+
+        <div style="margin-top: 40px; padding: 20px; background: #e8f5e8; border-radius: 8px;">
+            <h3>🎯 Benefits of Dynamic System</h3>
+            <p>✅ <strong>Scalable:</strong> Add new problems without creating new templates</p>
+            <p>✅ <strong>Maintainable:</strong> Single source of truth for problem data</p>
+            <p>✅ <strong>Flexible:</strong> Easy to modify formulas and calculations</p>
+            <p>✅ <strong>API-First:</strong> Can be consumed by multiple frontends</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <style>
+      body {
+        font-family: Calibri, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background: #f6f8fb;
+      }
+      .container {
+        max-width: 1200px;
+        margin: auto;
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 40px;
+      }
+      .problem-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-top: 30px;
+      }
+      .problem-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 12px;
+        text-decoration: none;
+        transition: transform 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+      .problem-card:hover {
+        transform: translateY(-5px);
+        text-decoration: none;
+        color: white;
+      }
+      .problem-card h3 {
+        margin: 0 0 10px 0;
+        font-size: 1.2em;
+      }
+      .problem-card p {
+        margin: 0;
+        opacity: 0.9;
+      }
+      .trigonometry {
+        background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+      }
+      .compound-interest {
+        background: linear-gradient(135deg, #1dd1a1 0%, #10ac84 100%);
+      }
+      .description {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+        font-size: 1.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1><%= title %></h1>
+      <p class="description">
+        This dynamic backend serves mathematical template solutions powered by
+        API data. Formulas and calculations are generated dynamically for
+        Trigonometry and Compound Interest problems.
+        <strong>🚀 API-Driven Templates</strong> - Click on any problem below to
+        view the step-by-step solution.
+      </p>
+
+      <div class="problem-grid">
+        <% problems.forEach(function(problem) { %>
+        <a
+          href="/problem/<%= problem.id %>"
+          class="problem-card <%= problem.type %>"
+        >
+          <h3><%= problem.title %></h3>
+          <p>
+            <%= problem.description || `Step-by-step visual solution using
+            Template ${problem.template}` %>
+          </p>
+          <div style="font-size: 14px; margin-top: 10px; opacity: 0.8">
+            <strong>API-Driven:</strong> <% if (problem.template) { %>Template
+            <%= problem.template %><% } %>
+          </div>
+        </a>
+        <% }); %>
+      </div>
+
+      <div style="margin-top: 40px; text-align: center; color: #888">
+        <p>📚 Backend Developer Assignment - Mathematical Templates</p>
+        <p>
+          Template 1: Trigonometry (Linear steps) | Template 2: Compound
+          Interest (Powers & Growth)
+        </p>
+        <p>
+          <a
+            href="/api-docs"
+            style="color: #1bad83; text-decoration: none; font-weight: bold"
+            >📖 View API Documentation</a
+          >
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
